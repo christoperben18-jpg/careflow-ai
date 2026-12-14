@@ -1,0 +1,6 @@
+SYNTHETIC
+Patient: N-DEMO-001
+Type: Laboratory report
+Date: 2025-01-15
+Encounter: Laboratory visit
+Hemoglobin: 12.8 g/dL

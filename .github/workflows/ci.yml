@@ -1,0 +1,32 @@
+name: Native foundation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Native PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 postgresql-16-pgvector
+          echo /usr/lib/postgresql/16/bin >> "$GITHUB_PATH"
+      - run: python dev.py setup
+      - run: python dev.py init
+      - run: python dev.py test
+      - run: .venv/bin/python -m pip_audit --local
+      - run: npm --prefix apps/web audit --audit-level=high
+      - name: Browser integration
+        run: |
+          .venv/bin/python -m playwright install --with-deps chromium
+          python dev.py start &
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/
+          python dev.py health
+          .venv/bin/python tests/browser.py

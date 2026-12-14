@@ -1,0 +1,43 @@
+# Optional deployment example only. Native development uses dev.py.
+x-db: &db
+  PGHOST: db
+  PGPORT: 5432
+  PGDATABASE: postgres
+  PGUSER: postgres
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup first}
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment: *db
+    volumes: [records:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  init:
+    build: ./services/api
+    environment:
+      <<: *db
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Run setup first}
+    depends_on:
+      db: {condition: service_healthy}
+    command: sh -ec "alembic upgrade head && python -m app.seed"
+  api:
+    build: ./services/api
+    environment: *db
+    depends_on:
+      init: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/ready')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    build: ./apps/web
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  records: {}

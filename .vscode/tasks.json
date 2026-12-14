@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CareFlow setup",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "dev.py",
+        "setup"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CareFlow start",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "dev.py",
+        "start"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CareFlow test",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "dev.py",
+        "test"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CareFlow health",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "dev.py",
+        "health"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CareFlow stop-db",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "dev.py",
+        "stop-db"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "CareFlow API after init",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--no-access-log"],
+      "cwd": "${workspaceFolder}/services/api",
+      "windows": {"python": "${workspaceFolder}/.venv/Scripts/python.exe"}
+    }
+  ]
+}

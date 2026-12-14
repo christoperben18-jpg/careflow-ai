@@ -1,0 +1,8 @@
+# Decisions
+- Use one membership per user to avoid ambiguous tenant selection. Multiple memberships will require explicit selection and authorization before relaxing uniqueness.
+- Store opaque sessions server-side to support immediate revocation. Use a same-origin proxy to avoid credentialed cross-origin configuration.
+- Keep SQL migrations explicit and test the portable constraints separately. PostgreSQL remains authoritative.
+- Use a small native form with Tailwind until shared UI components are needed. No shadcn components yet.
+- Native development uses an isolated project cluster with a separate bootstrap account. This avoids a system service and keeps real PostgreSQL constraint and vector behavior. The trade-off is a larger first download and a Windows-specific bootstrap. Existing installations and dedicated managed URLs remain options.
+- M1 uses a persistent PostgreSQL job table and one polling worker. Document status represents review queue membership. Views prevent a second mutable copy of approved data. Revisit a separate broker only if measured workload requires it.
+- The optional deployment example is outside local acceptance. Hosted storage, job supervision, secrets and access boundaries require separate evaluation.

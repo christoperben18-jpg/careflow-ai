@@ -1,0 +1,24 @@
+# M1 native acceptance ? PASS locally
+
+M0 was approved. Migration 002 is at head on the existing local cluster. PostgreSQL 16.15 and vector 0.8.6 verified. Startup uses python dev.py start. The API, Next.js and worker were left running.
+
+## Verified
+- Seed repeated across restarts. 24 synthetic patients and 52 baseline documents. Each tenant starts with 14 approved, 10 pending and 2 rejected. Two browser uploads added two approved North documents. Final database check showed North 28 and South 26.
+- python dev.py test ran 2 portable checks, 15 pytest cases, Ruff, Biome, TypeScript and production build successfully. A separate local careflow_testing database isolates integration writes.
+- Tests cover authentication, role restrictions, both directions of foreign resource access, private storage, pagination validation, duplicate and invalid uploads, PDF text and scanned-page rejection, source verification, identifier mismatch, retry limits, concurrent decisions and preservation of drafts.
+- python dev.py health returned ready on both ports. Edge Playwright passed login and refresh, all seven navigation destinations, Alex Morgan selection, actual TXT upload, worker extraction, 12.3 to 12.8 correction, approval and audit inspection. Viewer session and logout passed. See screenshots/overview.png, patient.png, review.png and audit.png.
+- Fixed SQLAlchemy row serialization and stale hash navigation after logout. pip check passed. pip-audit and npm audit reported no known vulnerabilities.
+
+## Limits
+The offline provider recognizes labeled fixtures. It does not interpret arbitrary prose. OCR, live document AI, retrieval, Q&A, evaluation and interoperability await later milestones. Organization and profile settings are read-only. Tests used desktop Edge locally. Hosted CI, managed PostgreSQL, mobile browser behavior and hostile-file resistance have not been verified. No clinical use. M2 awaits approval.
+
+# M0 native acceptance — PASS locally
+
+Windows 10 x64, Python 3.13.5, Node 24.18.1, npm 12.0.2. Project-local conda-forge PostgreSQL 16.15 and pgvector 0.8.6. No system installation or paid model use.
+
+- Initialized SCRAM cluster, applied Alembic 001 (head) and seeded North and South. Repeated setup in a separate source directory with fresh .venv, npm ci and a second cluster on port 55433 using the installed database binaries. Migration and seed succeeded. Stopped the second cluster.
+- python dev.py test passed two portable schema tests, Ruff, eight initial pytest cases, Biome, TypeScript and Next production build. Added a PostgreSQL vector and foreign key check and reran pytest with nine passing cases. Ruff and pip check passed again.
+- Native start verified. Both readiness routes returned true. Swagger returned HTTP 200. Playwright with Edge passed login, session refresh and logout in North and South.
+- Fixed Windows password-file handling and pytest temporary-directory permissions, lint findings and Tailwind v3 directive handling. Upgraded pip and overrode nested PostCSS. Repeat pip-audit and npm audit found no known vulnerabilities.
+- Native GitHub Actions YAML parsed locally. Hosted execution is unverified. Managed PostgreSQL, retained optional container examples and live provider calls were not exercised. The bootstrap archive hash was checked. Database packages were installed manually with micromamba before wrapping those commands in install-db.
+- M0 only. No background jobs, uploads, clinical AI or durable audit history. Await explicit approval for M1.
