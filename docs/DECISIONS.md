@@ -6,3 +6,7 @@
 - Native development uses an isolated project cluster with a separate bootstrap account. This avoids a system service and keeps real PostgreSQL constraint and vector behavior. The trade-off is a larger first download and a Windows-specific bootstrap. Existing installations and dedicated managed URLs remain options.
 - M1 uses a persistent PostgreSQL job table and one polling worker. Document status represents review queue membership. Views prevent a second mutable copy of approved data. Revisit a separate broker only if measured workload requires it.
 - The optional deployment example is outside local acceptance. Hosted storage, job supervision, secrets and access boundaries require separate evaluation.
+
+- M2 uses exact vector distance within a materialized patient scope to avoid approximate search dropping authorized candidates. The HNSW and GIN indexes are available for later benchmarking. The current bounded demo does not claim index acceleration.
+- Use a selection-only generation contract and deterministic rendering. This sacrifices open-ended synthesis to keep every line linked to an approved field. Regeneration is unnecessary when invalid references can fail closed.
+- One private turn stores both messages and operational metadata, avoiding extra joins and keeping citation checks close to replay. History only contributes previous verified citations when explicitly requested.

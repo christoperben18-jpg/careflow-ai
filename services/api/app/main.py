@@ -175,7 +175,9 @@ def ready():
     return {"ready": True}
 
 
+from app.assistant import router as assistant
 from app.routes import router
 
+api.include_router(assistant)
 api.include_router(router)
 app.include_router(api)

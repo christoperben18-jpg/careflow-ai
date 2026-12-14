@@ -1,4 +1,6 @@
 "use client";
+import Assistant from "./assistant";
+import { api } from "./api";
 import { useState, useEffect, type FormEvent } from "react";
 type User = { role: string; email: string; name: string; tenant_id: string };
 type Fact = {
@@ -83,6 +85,7 @@ const links = [
 	"Audit logs",
 	"Organization settings",
 	"Profile",
+	"Assistant",
 ];
 const paths = [
 	"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -92,6 +95,7 @@ const paths = [
 	"M3 12a9 9 0 1 0 2-6L2 9M2 4v5h5 M12 7v6l4 2",
 	"M4 22V3h12v19 M16 10h5v12H2 M8 7h4 M8 11h4 M8 15h4",
 	"M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0",
+	"M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-6 4V5a2 2 0 0 1 2-2 M8 10h8 M12 6v8",
 ];
 function Icon({ n }: { n: number }) {
 	return (
@@ -117,26 +121,6 @@ const date = (s: string) =>
 		hour: "numeric",
 		minute: "2-digit",
 	});
-async function api<T>(path: string, body?: object): Promise<T> {
-	const response = await fetch(`/api/v1/${path}`, {
-		cache: "no-store",
-		method: body ? "POST" : "GET",
-		headers: {
-			"X-CareFlow": "1",
-			...(body instanceof FormData
-				? {}
-				: { "Content-Type": "application/json" }),
-		},
-		body: body instanceof FormData ? body : JSON.stringify(body),
-	});
-	if (response.status === 401) location.reload();
-	if (!response.ok)
-		throw Error(
-			(await response.json().catch(() => ({}))).message ||
-				"Request failed. Try again.",
-		);
-	return response.json();
-}
 function Badge({ status }: { status: string }) {
 	return (
 		<span className={`badge ${status}`}>{status.replaceAll("_", " ")}</span>
@@ -312,6 +296,11 @@ function Profile({
 						{person.first_name} {person.last_name}
 					</h2>
 					<b>{person.external_id}</b>
+					{write && (
+						<a className="primary" href={`#Assistant/${person.id}`}>
+							Ask assistant
+						</a>
+					)}
 				</div>
 				<p>
 					Born {person.birth_date} · {person.demographic || "Language unknown"}{" "}
@@ -675,7 +664,7 @@ export default function Workspace({
 				</div>
 				<nav>
 					{links.map((l, i) =>
-						i === 4 && user.role !== "admin" ? null : (
+						(i === 4 && user.role !== "admin") || (i === 7 && !write) ? null : (
 							<a
 								key={l}
 								aria-label={l}
@@ -716,7 +705,7 @@ export default function Workspace({
 					<span>
 						<a href="#Overview">{user.name} workspace</a> / {title}
 					</span>
-					<strong>Synthetic data only · Offline</strong>
+					<strong>Synthetic data only · Informational use</strong>
 					<form onSubmit={logout}>
 						<button className="secondary" type="submit">
 							Sign out
@@ -909,6 +898,9 @@ export default function Workspace({
 								<p>Extraction · Offline mock with required human review</p>
 								<small>Read-only configuration</small>
 							</section>
+						)}
+						{view === "Assistant" && write && (
+							<Assistant key={id} initial={id} admin={user.role === "admin"} />
 						)}
 						{view === "Profile" && (
 							<section>

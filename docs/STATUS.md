@@ -1,4 +1,13 @@
-# M1 native acceptance ? PASS locally
+# M2 native acceptance - PASS locally, offline
+
+M1 checkpoint 4cdc5e9. Migration 003 at head. Final native check showed 32 ready approved documents after two end-to-end test uploads. No remote push. M3 awaits explicit approval.
+
+- python dev.py test passed 21 pytest cases, two portable checks, Ruff, Biome, TypeScript and the Next production build.
+- python dev.py evaluate passed 26/26 development cases with 18/18 relevant hits, 18/27 retrieval precision, 16/16 valid citations, 16/16 supported citations and zero observed cross-scope chunks. See AI_EVALUATION.md for methodology.
+- python dev.py start and health verified ports 3000 and 8000. PostgreSQL 16.15, pgvector 0.8.6. Edge tests/browser.py passed twice including new approval indexing, both dates, a highlighted link to the uploaded source, missing evidence, history after reload, admin operations, audit and South viewer regression.
+- Live model contracts were exercised with test doubles only. No paid calls. No hosted CI run. Offline mode uses labeled facts, bounded retrieval and deterministic matching. Clinical interpretation, OCR and M3 features are outside scope.
+
+# M1 historical acceptance - PASS locally
 
 M0 was approved. Migration 002 is at head on the existing local cluster. PostgreSQL 16.15 and vector 0.8.6 verified. Startup uses python dev.py start. The API, Next.js and worker were left running.
 

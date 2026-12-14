@@ -1,7 +1,11 @@
-"""Transport probe only. Never send user data during M0."""
+"""M1 extraction and optional OpenAI transport for constrained M2 generation."""
 
 import os
 from typing import Protocol
+
+
+class Extractor(Protocol):
+    def extract(self, pages: list[str], fixture: bool = False): ...
 
 
 class Provider(Protocol):
@@ -24,7 +28,7 @@ class OpenAIProvider:
 
         self.model = os.environ["OPENAI_MODEL"]
         self.client = OpenAI(
-            api_key=os.environ["OPENAI_API_KEY"], timeout=10, max_retries=0
+            api_key=os.environ["OPENAI_API_KEY"], timeout=10, max_retries=2
         )
 
     def probe(self) -> str:

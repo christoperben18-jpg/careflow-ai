@@ -2,6 +2,16 @@
 
 Synthetic healthcare workflow prototype. M1 includes patient workspaces, document upload, offline extraction, evidence review, approval and audit history. The baseline includes 24 patients and 52 documents across two isolated organizations. No clinical use or real patient data. The official development path is native Windows, with no containers, queue service or model account.
 
+## M2 evidence assistant
+
+Choose North admin or reviewer, open Patients, select Alex Morgan and choose Ask assistant. Use the suggested hemoglobin question and open each citation. Ask about blood type to demonstrate abstention. Conversations are private to the signed-in membership and patient. Viewers retain read-only record access.
+
+[Assistant screenshot](docs/screenshots/assistant.png) | [Evidence preview](docs/screenshots/evidence.png) | [Abstention](docs/screenshots/abstention.png)
+
+Revision 003 automatically queues previously approved records. The native worker indexes new approvals. Keep AI_PROVIDER=mock and RAG_PROVIDER=offline for a free local demo. Use `python dev.py index` for a one-off drain and `python dev.py evaluate` for rollback-only synthetic evaluation. [Measured results](docs/AI_EVALUATION.md) and [pipeline](docs/AI_PIPELINE.md).
+
+Optional live mode requires explicit permission to transmit approved synthetic text and incur provider charges. Set RAG_PROVIDER=openai, OPENAI_API_KEY, OPENAI_MODEL (structured Responses support) and OPENAI_EMBEDDING_MODEL (256-dimensional output support) in the private root .env. Keep AI_PROVIDER=mock for M1. Restart both API and worker. Switching modes reindexes approved documents and can incur embedding charges even without questions. Do not mix profiles across processes. See .env.example for optional USD prices per million tokens. No live calls were made during M2 verification.
+
 ## Windows PowerShell
 
 Use 64-bit Python 3.13, Node.js 24 with npm and curl.exe. First install needs network access. Run from the project root.
@@ -50,4 +60,4 @@ The test task runs portable constraints, Ruff, pytest against careflow_testing (
 
 ## M1 results
 
-15 pytest cases and two portable checks passed. Ruff, Biome, TypeScript and the production build passed. See the [review workspace](docs/screenshots/review.png) and [overview](docs/screenshots/overview.png). Upload [the synthetic fixture](fixtures/synthetic/golden.txt) to Alex Morgan. Live extraction, OCR and assistant workflows are unavailable. No license selected.
+15 pytest cases and two portable checks passed. Ruff, Biome, TypeScript and the production build passed. See the [review workspace](docs/screenshots/review.png) and [overview](docs/screenshots/overview.png). Upload [the synthetic fixture](fixtures/synthetic/golden.txt) to Alex Morgan. Live M1 extraction and OCR are unavailable. No license selected.

@@ -92,6 +92,7 @@ if sys.prefix != str(root / ".venv"):
     sys.exit(subprocess.call([python, __file__, task]))
 
 if task == "test":
+    os.environ["RAG_PROVIDER"] = "offline"
     from dotenv import load_dotenv
 
     load_dotenv(root / ".env")
@@ -216,10 +217,16 @@ elif task == "test":
         )
     for cmd in ("lint", "typecheck", "build"):
         run(npm, "run", cmd, cwd=web)
+elif task == "evaluate":
+    run(python, "-m", "app.evaluate", cwd=api)
+elif task == "index":
+    run(python, "-m", "app.indexing", cwd=api)
 elif task == "worker":
     run(python, "-m", "app.worker", cwd=api)
 elif task != "api":
-    sys.exit("Tasks: setup init check migrate seed api web start health test stop-db")
+    sys.exit(
+        "Tasks: setup init check migrate seed api web start health test evaluate index worker stop-db"
+    )
 
 server = [
     python,

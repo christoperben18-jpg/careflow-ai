@@ -7,3 +7,7 @@
 5. Open Audit logs, select the decision and show the source. Sign out, then sign in as viewer@south.test to demonstrate read-only access and separate patients.
 
 The smoke script uses a whitespace variant of the fixture for each run, so each run adds one approved document to the North demo. Never use real data.
+
+## M2 continuation
+
+Open Alex Morgan in North and approve the January fixture if needed. Choose **Ask assistant**. Wait for the indexed count to equal the approved count, then start a conversation. Ask for hemoglobin values and dates. Open the January citation, check the highlight and follow the link to the reviewed document. Ask which documents support the answer. Ask for blood type and inspect the abstention. Reload and reopen the saved conversation. Switch to a different patient and verify separation. Show Recent AI operations and the offline evaluation results. The assistant does not interpret measurements.

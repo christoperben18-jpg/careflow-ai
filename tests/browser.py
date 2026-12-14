@@ -64,6 +64,43 @@ with sync_playwright() as runtime:
             click("Approve record")
             expect(page.get_by_text("Approved fields")).to_be_visible()
             expect(field).to_have_value("12.8")
+            document_id = page.url.split("/")[-1]
+            page.get_by_role("link", name="Alex Morgan", exact=True).first.click()
+            page.get_by_role("link", name="Ask assistant").click()
+            expect(page.get_by_text("Alex Morgan", exact=True).first).to_be_visible()
+            page.wait_for_function("""() => {
+              const m=document.body.innerText.match(/([0-9]+) of ([0-9]+) approved documents indexed/);
+              return m && m[1]===m[2] && Number(m[1])>0
+            }""")
+            page.get_by_role("button", name="New conversation").first.click()
+            page.locator(".suggestion").first.click()
+            answer = page.locator(".answer").last
+            expect(answer).to_contain_text("12.8 g/dL")
+            expect(answer).to_contain_text("13.1 g/dL")
+            page.get_by_role("status").first.wait_for(state="hidden")
+            capture("assistant")
+            page.locator(".citation", has_text="golden.txt").first.click()
+            expect(page.locator("mark")).to_have_text("Hemoglobin: 12.8 g/dL")
+            expect(
+                page.get_by_role("link", name="Inspect full document")
+            ).to_have_attribute("href", f"#document/{document_id}")
+            capture("evidence")
+            click("Close")
+            page.get_by_label("Question", exact=True).fill(
+                "What is the patient's blood type?"
+            )
+            click("Ask")
+            expect(answer).to_contain_text("Insufficient evidence")
+            page.reload()
+            page.locator(".thread").first.click()
+            expect(page.locator(".answer")).to_have_count(2)
+            expect(answer).to_contain_text("Insufficient evidence")
+            capture("abstention")
+            click("Recent AI operations")
+            expect(page.get_by_role("columnheader", name="Latency")).to_be_visible()
+            print(
+                "Assistant indexing, evidence, abstention, history and operations passed"
+            )
             nav("Audit logs")
             expect(
                 page.get_by_role("link", name="Approved", exact=True).first

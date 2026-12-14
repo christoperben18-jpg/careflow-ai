@@ -23,3 +23,25 @@ Golden decision example for the supplied TXT fixture
 ```
 
 Foreign resources return 404, forbidden operations 403, duplicates or stale versions 409, oversize files 413, incompatible types 415 and invalid decisions 422.
+
+## M2 routes under /api/v1
+
+Existing session and X-CareFlow header requirements apply. Reviewers and admins can submit questions. Foreign tenant, patient or owner references return 404.
+
+| Method and path | Behavior |
+|---|---|
+| POST /assistant/conversations | Start a private conversation with patient_id |
+| GET /assistant/conversations?patient_id=UUID | Newest 50 active threads, mode and index counts |
+| GET /assistant/conversations/{id} | Newest 20 turns in chronological order |
+| POST /assistant/conversations/{id}/archive | Hide from history and prevent further turns |
+| POST /assistant/query | Ask a question, creating a conversation if omitted |
+| GET /assistant/evidence/{chunk_id}?patient_id=UUID | Current authorized excerpt, document, page and start offset |
+| GET /documents/{id}/index | Document eligibility, profile, attempts and failure class |
+| POST /documents/{id}/reindex | Admin queues an approved document again |
+| GET /assistant/operations | Last 50 tenant requests with operational metadata for admins |
+
+```json
+{"patient_id":"<patient UUID>","question":"What allergies are recorded?","method":"hybrid","top_k":6}
+```
+
+Optional conversation_id and document_type constrain the request. Methods are vector, keyword and hybrid. The question is 2–400 characters and top_k is 1–8. Answer statuses are answered, insufficient_evidence, unsupported_request and processing_failure. A validated response contains answer, status, abstained, reason, citations, warnings, mode, model, usage, duration_ms, request_id and conversation_id. Citation offsets are zero-based Unicode character positions in the original page. Rate limit is 30 turns per membership per minute. See /docs for schemas.

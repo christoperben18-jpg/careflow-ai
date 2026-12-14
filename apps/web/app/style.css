@@ -473,3 +473,119 @@ fieldset {
 .collapsed .account details a {
 	writing-mode: vertical-lr;
 }
+.ragGrid {
+	display: grid;
+	grid-template-columns: 246px minmax(0, 1fr);
+	gap: 18px;
+}
+.assistant .ragGrid section {
+	margin: 0;
+	align-self: start;
+}
+.context {
+	border-left: 4px solid #159281;
+}
+.context select {
+	margin-top: 4px;
+	font-size: 16px;
+	font-weight: 600;
+}
+.threads {
+	max-height: 72vh;
+	overflow: auto;
+}
+.threads button {
+	width: 100%;
+	margin: 5px 0;
+}
+.threads .thread {
+	background: white;
+	color: #354e60;
+	text-align: left;
+	padding: 10px;
+	overflow-wrap: anywhere;
+}
+.threads .thread:hover,
+.thread[aria-pressed="true"] {
+	background: #e5f4f2;
+	color: #126154;
+}
+.chat summary {
+	margin: 16px 0 8px;
+	cursor: pointer;
+	font-weight: 600;
+}
+.chat form {
+	display: flex;
+	gap: 8px;
+	margin: 18px 0 10px;
+}
+.chat form input {
+	flex: 1;
+	min-width: 0;
+}
+.chat .suggestion,
+.chat .citation {
+	background: #f6f9fb;
+	border: 1px solid #dfe7ed;
+	color: #27516a;
+	font-weight: 500;
+	font-size: 13px;
+	text-align: left;
+	margin: 4px 6px 4px 0;
+	padding: 8px 11px;
+}
+.chat .citation {
+	color: #006d62;
+	background: #effbf8;
+	border-color: #bee8de;
+}
+.intro {
+	margin: 32px 0 18px;
+	padding: 22px;
+	background: #edf7f6;
+	border-radius: 12px;
+}
+.messages {
+	max-height: 49vh;
+	overflow: auto;
+}
+.messages article {
+	padding: 12px 0;
+}
+.question {
+	width: fit-content;
+	max-width: 90%;
+	margin: 8px 0 20px auto;
+	background: #175265;
+	color: white;
+	border-radius: 14px 14px 2px 14px;
+	padding: 12px 18px;
+}
+.answer {
+	white-space: pre-line;
+	line-height: 1.9;
+	font-size: 15px;
+}
+.assistant dialog {
+	color: #123943;
+	border-radius: 14px;
+	border: 1px solid #dbe5ec;
+	padding: 24px;
+	width: min(560px, 94vw);
+	margin: auto;
+}
+.assistant dialog::backdrop {
+	background: #09283666;
+}
+.assistant mark {
+	background: #fce899;
+}
+@media (max-width: 930px) {
+	.ragGrid {
+		grid-template-columns: 1fr;
+	}
+	.threads {
+		max-height: 185px;
+	}
+}
