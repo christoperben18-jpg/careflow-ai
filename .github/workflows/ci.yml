@@ -30,3 +30,4 @@ jobs:
           curl -fsS --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/
           python dev.py health
           .venv/bin/python tests/browser.py
+          .venv/bin/python tests/browser_m3.py

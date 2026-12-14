@@ -89,7 +89,7 @@ if task == "web":
     run(npm, "run", "dev", cwd=web)
     sys.exit()
 if sys.prefix != str(root / ".venv"):
-    sys.exit(subprocess.call([python, __file__, task]))
+    sys.exit(subprocess.call([python, __file__, task, *sys.argv[2:]]))
 
 if task == "test":
     os.environ["RAG_PROVIDER"] = "offline"
@@ -218,7 +218,7 @@ elif task == "test":
     for cmd in ("lint", "typecheck", "build"):
         run(npm, "run", cmd, cwd=web)
 elif task == "evaluate":
-    run(python, "-m", "app.evaluate", cwd=api)
+    run(python, "-m", "app.evaluate", *sys.argv[2:], cwd=api)
 elif task == "index":
     run(python, "-m", "app.indexing", cwd=api)
 elif task == "worker":

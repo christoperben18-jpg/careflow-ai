@@ -1,3 +1,11 @@
+# M3 acceptance — PASS for implemented local scope
+
+Revision 004 is at Alembic head. The native app and database were available at 127.0.0.1 ports 3000, 8000 and 55432. Offline M3 uses synthetic fixtures and no paid calls. The 50-case persisted evaluation had 50/50 exact case agreement, recall 36/36, precision 36/49, citation validity 32/32 and zero observed tenant or patient leaks. See [definitions and results](AI_EVALUATION.md). The earlier 49/50 dosage retrieval failure was fixed and covered by tests.
+
+`python dev.py test` passed 26 backend tests, two portable checks, Ruff, Biome, TypeScript and Next production build. Both `tests/browser.py` and `tests/browser_m3.py` passed on native Edge. The latter covered all five requested workflows. `pip check`, `pip-audit --local` and `npm audit` found no known issues. OpenAPI listed all M3 routes. Four M3 screenshots were captured from the running app. Existing browser tests also refreshed several earlier screenshots.
+
+Acceptance covers FHIR subset mapping, validation, export, import confirmation and history, cited summaries with immutable human review, reproducible persisted offline evaluation, and tenant-scoped operations. Live provider inference, general FHIR conformance, clinical quality, independent held-out evaluation and deployment security remain unverified. No M4 work or remote push occurred.
+
 # M2 native acceptance - PASS locally, offline
 
 M1 checkpoint 4cdc5e9. Migration 003 at head. Final native check showed 32 ready approved documents after two end-to-end test uploads. No remote push. M3 awaits explicit approval.

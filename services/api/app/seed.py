@@ -51,3 +51,7 @@ if __name__ == "__main__":
     from app.demo import populate
 
     populate()
+
+    from app.demo import clinical_examples
+
+    clinical_examples()

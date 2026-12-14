@@ -315,6 +315,13 @@ function Room({ patient, admin }: { patient: Patient; admin: boolean }) {
 									</p>
 								))}
 								<p className="answer">{r.answer}</p>
+								<details>
+									<summary>Execution details</summary>
+									<small>
+										Request {r.request_id} / {r.model} / {r.citations.length}{" "}
+										citations / {r.duration_ms} ms
+									</small>
+								</details>
 								{r.citations.map((ref, i) => (
 									<button
 										type="button"

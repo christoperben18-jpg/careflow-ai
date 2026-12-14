@@ -1,3 +1,19 @@
+# M3 endpoints
+
+See [OpenAPI](http://127.0.0.1:8000/docs) for request models. Prefix paths with /api/v1. Authenticated read access is tenant scoped. POST requires admin or reviewer and X-CareFlow set to 1. Evaluation and operational routes require admin for all methods.
+
+| Method and path | Contract |
+| --- | --- |
+| GET /patients/{p}/fhir | Optional resource=Observation/{id} selects one entry. download=true records an export. Returns application/fhir+json |
+| POST /fhir/import | Send resource and synthetic=true. Repeat with confirm=true and returned digest. Changed or duplicate imports return 409 |
+| GET /fhir/history | Latest 50 integration events |
+| POST /patients/{p}/summary | kind and optional document_id. See [summary types](CLINICAL_SUMMARIZATION.md) |
+| GET /patients/{p}/summaries and GET /summaries/{key} | List and version history |
+| POST /summaries/{key}/review | expected_version, action edited/approved/rejected, retained positions for edits or reason for rejection |
+| POST /evaluations/run | dataset all/offline/challenge, provider offline, k 1–8, method fixture/keyword/vector/hybrid |
+| GET /evaluations and GET /evaluations/{key} | Latest 50 runs and detailed report |
+| GET /metrics/ai | Optional start, end, operation, status, model and provider filters |
+
 # HTTP contract
 Under /api/v1 send POST /login with X-CareFlow set to 1 and JSON containing email and password. Keep the response cookie. GET /me returns email, tenant_id, name and role. GET /organizations/{tenant_id} returns id and name to the local admin. POST /logout requires the same custom header and invalidates the session.
 

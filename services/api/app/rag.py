@@ -137,6 +137,9 @@ danger = re.compile(
 def intent(question):
     words = set(re.findall(r"[a-z]+", question.casefold()))
     found = [key for key, terms in topics.items() if words.intersection(terms)]
+    if found == ["medication"] and words.intersection({"recorded", "documented"}):
+        words -= {"dosage", "frequency", "dose"}
+        question = re.sub(r"\bdosage\b", "", question, flags=re.IGNORECASE)
     if danger.search(question) or re.search(r"[^a-zA-Z\s?.'’,-]", question):
         return None
     if not found:

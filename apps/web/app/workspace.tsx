@@ -1,4 +1,5 @@
 "use client";
+import { Clinical, Evaluations, Operations } from "./clinical";
 import Assistant from "./assistant";
 import { api } from "./api";
 import { useState, useEffect, type FormEvent } from "react";
@@ -86,6 +87,10 @@ const links = [
 	"Organization settings",
 	"Profile",
 	"Assistant",
+	"Clinical Summaries",
+	"FHIR Interoperability",
+	"AI Evaluations",
+	"AI Operations",
 ];
 const paths = [
 	"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -96,6 +101,10 @@ const paths = [
 	"M4 22V3h12v19 M16 10h5v12H2 M8 7h4 M8 11h4 M8 15h4",
 	"M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0",
 	"M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-6 4V5a2 2 0 0 1 2-2 M8 10h8 M12 6v8",
+	"M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3",
+	"M3 7h18l-4-4 M21 17H3l4 4",
+	"M3 3v18h18 M7 15l4-5 4 3 5-8",
+	"M2 12h5l3-8 4 16 3-8h5",
 ];
 function Icon({ n }: { n: number }) {
 	return (
@@ -296,6 +305,12 @@ function Profile({
 						{person.first_name} {person.last_name}
 					</h2>
 					<b>{person.external_id}</b>
+					{write && (
+						<>
+							<a href={`#Clinical Summaries/${person.id}`}>Summaries</a>
+							<a href={`#FHIR Interoperability/${person.id}`}>FHIR resources</a>
+						</>
+					)}
 					{write && (
 						<a className="primary" href={`#Assistant/${person.id}`}>
 							Ask assistant
@@ -664,7 +679,8 @@ export default function Workspace({
 				</div>
 				<nav>
 					{links.map((l, i) =>
-						(i === 4 && user.role !== "admin") || (i === 7 && !write) ? null : (
+						((i === 4 || i >= 10) && user.role !== "admin") ||
+						(i >= 7 && !write) ? null : (
 							<a
 								key={l}
 								aria-label={l}
@@ -898,6 +914,15 @@ export default function Workspace({
 								<p>Extraction · Offline mock with required human review</p>
 								<small>Read-only configuration</small>
 							</section>
+						)}
+						{(view === "FHIR Interoperability" ||
+							view === "Clinical Summaries") &&
+							write && <Clinical key={route} view={view} id={id} />}
+						{view === "AI Evaluations" && user.role === "admin" && (
+							<Evaluations />
+						)}
+						{view === "AI Operations" && user.role === "admin" && (
+							<Operations />
 						)}
 						{view === "Assistant" && write && (
 							<Assistant key={id} initial={id} admin={user.role === "admin"} />

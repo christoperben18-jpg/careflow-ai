@@ -1,3 +1,20 @@
+# M3 native data flow
+
+```mermaid
+flowchart LR
+  UI[Next.js workspace] --> Session[FastAPI membership and role checks]
+  Session --> F[FHIR validation and confirmation]
+  Session --> S[Summary draft and review]
+  Session --> A[Admin reports]
+  F --> DB[(Local PostgreSQL)]
+  DB -->|Approved evidence| S
+  S -->|Versions| DB
+  A -->|Rollback fixtures| R[Offline RAG]
+  A -->|Persist results and read operations| DB
+```
+
+The native worker continues indexing approved documents. Imports never enqueue unreviewed resources as assistant evidence.
+
 # Native M1 architecture
 
 ```text

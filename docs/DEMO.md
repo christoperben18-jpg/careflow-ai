@@ -1,3 +1,15 @@
+# M3 interview walkthrough
+
+Start with python dev.py start and sign in at http://127.0.0.1:3000 as admin@north.test with the private DEMO_PASSWORD from .env.
+
+1. Open Alex Morgan in FHIR Interoperability. Inspect references, validate and download the collection. Open an Observation separately.
+2. Preview [the example](../fixtures/synthetic/import.json), confirm and inspect Sky River and audit history. A duplicate is rejected.
+3. Generate a record summary for Alex. Inspect conflicting values, open a source, deselect one line, save, approve and download versions.
+4. Run all cases at k=1. Expand a failed case and review missing sources. Repeat at k=6, compare and export results.
+5. Ask the suggested assistant question for Alex. Verify the highlight and match its request ID in AI Operations.
+
+Browser scripts create persistent synthetic records and refresh screenshots. Repeated runs increase event counts. If no evidence is available check worker health and run python dev.py index. For stale import previews validate again. For an active evaluation wait for the running transaction to finish.
+
 # Five-minute M1 walkthrough
 
 1. Sign in as admin@north.test. Show the synthetic banner, database counts and document mix.

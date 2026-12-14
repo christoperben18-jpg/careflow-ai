@@ -1,0 +1,68 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "import-demo",
+        "identifier": [
+          {
+            "value": "M3-DEMO-001"
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Sky"
+            ],
+            "family": "River"
+          }
+        ],
+        "birthDate": "1994-05-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "visit",
+        "status": "finished",
+        "class": {
+          "display": "Synthetic visit"
+        },
+        "type": [
+          {
+            "text": "Intake"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/import-demo"
+        },
+        "period": {
+          "start": "2025-03-12"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sample",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/import-demo"
+        },
+        "encounter": {
+          "reference": "Encounter/visit"
+        },
+        "code": {
+          "text": "Pulse"
+        },
+        "valueQuantity": {
+          "value": 71,
+          "unit": "bpm"
+        },
+        "effectiveDateTime": "2025-03-12"
+      }
+    }
+  ]
+}

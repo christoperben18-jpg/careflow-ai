@@ -82,7 +82,8 @@ nav a {
 	color: #cadee0;
 	font-weight: 500;
 	border-radius: 8px;
-	padding: 12px;
+	padding: 9px 8px;
+	font-size: 13px;
 	margin-bottom: 5px;
 }
 .account a,
@@ -587,5 +588,47 @@ fieldset {
 	}
 	.threads {
 		max-height: 185px;
+	}
+}
+aside {
+	overflow-y: auto;
+}
+.json {
+	max-height: 390px;
+	overflow: auto;
+	font-size: 12px;
+	margin: 12px 0;
+}
+.sourceLink {
+	color: #00685f;
+	background: #eaf6f5;
+	padding: 6px 10px;
+	display: block;
+	margin: 8px 0;
+	font-size: 12px;
+}
+.score {
+	grid-template-columns: minmax(110px, 1fr) 2fr 65px;
+	overflow-wrap: anywhere;
+}
+section details {
+	padding: 10px 0;
+}
+.shell main section summary {
+	cursor: pointer;
+}
+.line label,
+.split label {
+	min-width: 0;
+	max-width: 100%;
+}
+.line select,
+.split select {
+	max-width: min(100%, 380px);
+}
+@media (max-width: 800px) {
+	.line select,
+	.split select {
+		max-width: 75vw;
 	}
 }

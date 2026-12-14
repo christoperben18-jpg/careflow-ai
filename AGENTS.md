@@ -1,3 +1,7 @@
+# Current milestone
+
+M3 was approved and implemented locally using native Python, Next.js and PostgreSQL. The offline evaluation and five browser workflows passed. Keep AI_PROVIDER=mock and RAG_PROVIDER=offline unless paid transmission receives explicit approval. Do not start M4 without a new request. See docs/STATUS.md and docs/THREAT_MODEL.md.
+
 # Instructions for Codex — CareFlow AI
 Read CAREFLOW_BUILD_SPEC.md before coding. Treat it as the product specification. Inspect the existing repository first; preserve existing work. If empty, initialize the proposed structure. Implement milestones sequentially, beginning with M0. Do not attempt the entire product in one unverified change.
 

@@ -1,5 +1,8 @@
 import logging
+import os
 import secrets
+import time
+from collections import deque
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from typing import Annotated
@@ -14,10 +17,18 @@ from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as HTTPError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.db import engine
 
+if os.getenv("APP_ENV", "local") not in {"local", "test"}:
+    raise RuntimeError("Demo credentials are restricted to local and test environments")
 app = FastAPI()
+app.add_middleware(
+    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+)
+attempts = deque()
+
 api = APIRouter(prefix="/api/v1")
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_hex())
@@ -40,7 +51,30 @@ class Identity(BaseModel):
 @app.middleware("http")
 async def trace(request: Request, call_next):
     request.state.id = str(uuid4())
+    if request.method == "POST":
+        length = request.headers.get("content-length", "")
+        limit = (
+            11 * 1024 * 1024
+            if request.url.path.endswith("/documents")
+            else 1100000
+            if request.url.path.endswith("/fhir/import")
+            else 65536
+        )
+        if not length.isdecimal() or len(length) > 12 or int(length) > limit:
+            return await error(
+                request, HTTPError(413, "Request too large or missing length")
+            )
+        if request.url.path.endswith("/login"):
+            now = time.monotonic()
+            while attempts and attempts[0] < now - 60:
+                attempts.popleft()
+            if len(attempts) >= 60:
+                return await error(request, HTTPError(429, "Too many login attempts"))
+            attempts.append(now)
     response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Frame-Options"] = "DENY"
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Request-ID"] = request.state.id
     logging.getLogger("uvicorn.error").info(
@@ -175,9 +209,15 @@ def ready():
     return {"ready": True}
 
 
+from app.analytics import router as analytics
 from app.assistant import router as assistant
+from app.fhir import router as fhir
 from app.routes import router
+from app.summaries import router as summaries
 
+api.include_router(analytics)
+api.include_router(fhir)
+api.include_router(summaries)
 api.include_router(assistant)
 api.include_router(router)
 app.include_router(api)

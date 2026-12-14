@@ -104,3 +104,58 @@ def populate():
                             {},
                             "Incomplete synthetic submission" if reject else None,
                         )
+
+
+def clinical_examples():
+    from app.main import app
+    from app.summaries import Generate, draft, save, version
+
+    assert app
+    t = uuid5(NAMESPACE_DNS, "North.test")
+    p = uuid5(t, "N-DEMO-001")
+    actor = uuid5(NAMESPACE_DNS, "membership.admin@north.test")
+    data = b"SYNTHETIC\nPatient: N-DEMO-001\nDate: 2024-01-10\nType: Intake form\nAllergy: Example compound\nCondition: Example condition\nPulse: 73 bpm\n"
+    with engine.begin() as db:
+        d = enqueue(db, t, p, "Synthetic intake.txt", "text/plain", data, actor)
+    if d:
+        process((t, d, False))
+        with engine.begin() as db:
+            decide(db, t, d, actor, "approved", 1, {}, None)
+    with engine.begin() as db:
+        import time
+
+        for kind, action in [("record", "approved"), ("SOAP", "rejected")]:
+            start = time.perf_counter()
+            content = draft(db, t, p, Generate(kind=kind))
+            key = save(
+                db,
+                t,
+                p,
+                actor,
+                kind,
+                content,
+                (time.perf_counter() - start) * 1000,
+                "demo-" + kind,
+            )
+            if key:
+                version(
+                    db,
+                    t,
+                    p,
+                    actor,
+                    key,
+                    2,
+                    content,
+                    action,
+                    "Synthetic example with missing sections"
+                    if action == "rejected"
+                    else None,
+                )
+                query(
+                    db,
+                    "UPDATE summaries SET status=:action,version=2 WHERE tenant_id=:t AND id=:id",
+                    action=action,
+                    t=t,
+                    id=key,
+                )
+                audit(db, t, "Seeded " + action + " summary", p, actor=actor)

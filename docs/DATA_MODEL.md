@@ -1,3 +1,7 @@
+# Revision 004
+
+fhir_events records scoped imports with normalized JSON and export metadata. summaries links a generated draft to its patient. summary_versions holds successive content, actors and decisions. evaluation_runs stores dataset identity, configuration, elapsed time and case-level JSON with aggregates. AI Operations reads existing assistant metadata and summary records. See [migration](../services/api/alembic/versions/004_interoperability.py) for keys and constraints.
+
 # PostgreSQL model
 
 001 defines organizations, users, memberships and revocable sessions. A unique user membership establishes a single tenant per account. Session and membership keys must match.

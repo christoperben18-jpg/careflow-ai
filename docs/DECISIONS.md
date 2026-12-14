@@ -1,3 +1,7 @@
+# M3 decisions
+
+Use a closed R4 collection subset and retain imported content separately to prevent silent merges. Limit summary edits to cited lines. Keep test ground truth in Git and store dashboard results as tenant-scoped JSON for reproducible comparisons. Use synchronous offline runs with a per-tenant advisory lock for the small local suite.
+
 # Decisions
 - Use one membership per user to avoid ambiguous tenant selection. Multiple memberships will require explicit selection and authorization before relaxing uniqueness.
 - Store opaque sessions server-side to support immediate revocation. Use a same-origin proxy to avoid credentialed cross-origin configuration.

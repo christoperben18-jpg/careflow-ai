@@ -1,3 +1,7 @@
+# M3 review
+
+See [threat model](THREAT_MODEL.md). The API restricts hostnames, rejects oversized or lengthless POST requests and throttles login locally. FHIR imports require a preview digest. Admin-only evaluation and operations routes use the session tenant. Local pip-audit and npm audit returned no known findings at verification. These checks cannot establish security of a deployed system.
+
 # Local trust boundary
 Synthetic demo only. Shared demo password means anyone with it can sign in as any seeded role. Argon2 hashes passwords. Random session tokens are stored as SHA-256 digests and expire after one hour. Login clears expired rows. Sign-out deletes the active row. Secure HttpOnly SameSite Strict cookies and a required custom POST header with no CORS permissions limit browser forgery. Tenant headers have no authority.
 

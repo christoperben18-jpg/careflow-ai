@@ -1,3 +1,7 @@
+# M3 extensions
+
+The assistant distinguishes documented medication frequency and dosage from requests for dosing advice. [Structured summaries](CLINICAL_SUMMARIZATION.md) read approved fields and pages directly. [Evaluation](AI_EVALUATION.md) uses isolated rollback fixtures. [Operations](AI_OBSERVABILITY.md) reports persisted metadata.
+
 # M1 offline document processing
 
 AI_PROVIDER defaults to mock. No API credits or live inference are used. The provider protocol retains a fixed OpenAI connectivity probe using OPENAI_MODEL and OPENAI_API_KEY. Live document processing is disabled and fails explicitly. Keep mock enabled for the native demo.

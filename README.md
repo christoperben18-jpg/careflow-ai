@@ -1,3 +1,9 @@
+## M3 demonstration
+
+The native M3 workspace adds FHIR Interoperability, Clinical Summaries, AI Evaluations and AI Operations. Sign in at http://127.0.0.1:3000 using a seeded account and the DEMO_PASSWORD in the private .env. The API and OpenAPI UI are at http://127.0.0.1:8000 and http://127.0.0.1:8000/docs.
+
+For an existing checkout run `python dev.py migrate`, `python dev.py init`, then `python dev.py start`. For a fresh installation follow the Windows setup below first. Run `python dev.py test` with app servers stopped, `python dev.py evaluate --dataset all --k 6 --method fixture` for rollback-only offline scoring, and `.venv\Scripts\python tests/browser_m3.py` after startup. See [walkthrough](docs/DEMO.md), [saved evaluation](docs/AI_EVALUATION.md), [FHIR scope](docs/FHIR_INTEROPERABILITY.md), [summary review](docs/CLINICAL_SUMMARIZATION.md), [operations](docs/AI_OBSERVABILITY.md) and [status](docs/STATUS.md). Screenshots are in docs/screenshots. Live provider inference remains unverified and needs explicit approval for paid calls.
+
 # CareFlow AI
 
 Synthetic healthcare workflow prototype. M1 includes patient workspaces, document upload, offline extraction, evidence review, approval and audit history. The baseline includes 24 patients and 52 documents across two isolated organizations. No clinical use or real patient data. The official development path is native Windows, with no containers, queue service or model account.

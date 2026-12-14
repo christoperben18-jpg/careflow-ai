@@ -1,3 +1,7 @@
+# M3 local deployment boundary
+
+Keep APP_ENV=local, AI_PROVIDER=mock and RAG_PROVIDER=offline. Run python dev.py migrate and python dev.py init for an existing installation before startup. Revision 004 is additive. API startup refuses APP_ENV outside local and test. No public deployment is supported.
+
 # Native development
 
 Windows 10 x64 was tested with Python 3.13.5, Node 24.18.1 and npm 12.0.2. If missing, install prerequisites with permission, then reopen VS Code.
