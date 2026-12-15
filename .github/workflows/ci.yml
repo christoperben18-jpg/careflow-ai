@@ -20,6 +20,9 @@ jobs:
           echo /usr/lib/postgresql/16/bin >> "$GITHUB_PATH"
       - run: python dev.py setup
       - run: python dev.py init
+      - name: PostgreSQL startup log on failure
+        if: failure()
+        run: cat .local/postgres.log
       - run: python dev.py test
       - run: .venv/bin/python -m pip_audit --local
       - run: npm --prefix apps/web audit --audit-level=high
