@@ -244,7 +244,14 @@ def documents(
     paging: P,
     patient_id: UUID | None = None,
     status: Literal[
-        "", "queued", "processing", "needs_review", "failed", "approved", "rejected"
+        "",
+        "queued",
+        "processing",
+        "needs_review",
+        "failed",
+        "approved",
+        "rejected",
+        "benefits_reviewed",
     ] = "",
 ) -> Collection:
     return paging.get(
@@ -357,6 +364,19 @@ def retry(id: UUID, s: S) -> Result:
 @router.post("/reviews/{id}/decision")
 def decision(id: UUID, s: S, body: Decision) -> Result:
     with engine.begin() as db:
+        if (
+            body.decision == "approved"
+            and s.q(
+                db,
+                """SELECT 1 FROM document_pages
+            WHERE tenant_id=:t AND document_id=:id
+            AND content ~* '(^|\\n)Allowed treatment cost[[:space:]]*:' LIMIT 1""",
+                id=id,
+            ).first()
+        ):
+            raise HTTPException(
+                409, "Review insurance values in Financial Intelligence"
+            )
         decide(
             db,
             s.t,

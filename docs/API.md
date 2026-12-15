@@ -1,5 +1,7 @@
 # M3 endpoints
 
+Financial Intelligence adds `GET /patients/{p}/benefits/{d}` for a source-linked draft or reviewed estimate, and `POST /patients/{p}/benefits/{d}/review` with `expected_version` and the five reviewed values. These endpoints use the existing session, role and patient scope. See [the documented assumptions](FINANCIAL_INTELLIGENCE.md).
+
 See [OpenAPI](http://127.0.0.1:8000/docs) for request models. Prefix paths with /api/v1. Authenticated read access is tenant scoped. POST requires admin or reviewer and X-CareFlow set to 1. Evaluation and operational routes require admin for all methods.
 
 | Method and path | Contract |

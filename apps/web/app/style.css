@@ -607,6 +607,21 @@ aside {
 	margin: 8px 0;
 	font-size: 12px;
 }
+.benefitFields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 18px;
+	margin: 18px 0;
+}
+.benefitSource {
+	display: block;
+	margin-top: 7px;
+}
+.benefitEstimate {
+	border-top: 1px solid #dce8e6;
+	margin-top: 24px;
+	padding-top: 18px;
+}
 .score {
 	grid-template-columns: minmax(110px, 1fr) 2fr 65px;
 	overflow-wrap: anywhere;

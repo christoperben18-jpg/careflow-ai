@@ -1,6 +1,7 @@
 "use client";
 import { Clinical, Evaluations, Operations } from "./clinical";
 import Assistant from "./assistant";
+import Financial from "./financial";
 import { api } from "./api";
 import { useState, useEffect, type FormEvent } from "react";
 type User = { role: string; email: string; name: string; tenant_id: string };
@@ -91,6 +92,7 @@ const links = [
 	"FHIR Interoperability",
 	"AI Evaluations",
 	"AI Operations",
+	"Financial Intelligence",
 ];
 const paths = [
 	"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -105,6 +107,7 @@ const paths = [
 	"M3 7h18l-4-4 M21 17H3l4 4",
 	"M3 3v18h18 M7 15l4-5 4 3 5-8",
 	"M2 12h5l3-8 4 16 3-8h5",
+	"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
 ];
 function Icon({ n }: { n: number }) {
 	return (
@@ -679,7 +682,7 @@ export default function Workspace({
 				</div>
 				<nav>
 					{links.map((l, i) =>
-						((i === 4 || i >= 10) && user.role !== "admin") ||
+						((i === 4 || (i >= 10 && i < 12)) && user.role !== "admin") ||
 						(i >= 7 && !write) ? null : (
 							<a
 								key={l}
@@ -926,6 +929,9 @@ export default function Workspace({
 						)}
 						{view === "Assistant" && write && (
 							<Assistant key={id} initial={id} admin={user.role === "admin"} />
+						)}
+						{view === "Financial Intelligence" && write && (
+							<Financial initial={id} />
 						)}
 						{view === "Profile" && (
 							<section>

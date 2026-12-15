@@ -31,3 +31,4 @@ jobs:
           python dev.py health
           .venv/bin/python tests/browser.py
           .venv/bin/python tests/browser_m3.py
+          .venv/bin/python tests/browser_financial.py

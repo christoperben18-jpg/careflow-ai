@@ -211,11 +211,13 @@ def ready():
 
 from app.analytics import router as analytics
 from app.assistant import router as assistant
+from app.benefits import router as benefits
 from app.fhir import router as fhir
 from app.routes import router
 from app.summaries import router as summaries
 
 api.include_router(analytics)
+api.include_router(benefits)
 api.include_router(fhir)
 api.include_router(summaries)
 api.include_router(assistant)

@@ -1,0 +1,11 @@
+# Financial Intelligence demonstration
+
+The financial workspace accepts a synthetic text or text-based PDF benefits statement through the existing document upload and persistent worker. It recognizes five explicit source lines for allowed amount, annual deductible, deductible met, coinsurance percentage and remaining out-of-pocket maximum. Each parsed value carries a page number and exact source line. The statement's Patient identifier must equal the selected patient's external ID. Duplicate or missing labels fail validation.
+
+A reviewer can edit the draft values and confirm them. The review is stored in `benefit_reviews` with actor, time, version and source snapshot. A stale version is rejected. The estimate stays hidden until a review is saved. Confirmed insurance statements move to `benefits_reviewed`, outside the clinical review queue and approved clinical evidence index. Benefits documents cannot be approved as clinical facts through the ordinary document review route. Tenant and patient authorization apply to every request.
+
+For the synthetic example in [insurance_benefits.txt](../fixtures/synthetic/insurance_benefits.txt), the illustrative calculation applies $500 of deductible, then 20% coinsurance on the remaining $7,500, giving $1,500 of coinsurance. The $3,500 remaining out-of-pocket cap does not reduce the $2,000 patient estimate. The displayed insurer remainder is $6,000.
+
+The model assumes one covered, in-network service, deductible before coinsurance, a remaining out-of-pocket cap and no copays, exclusions, network tiers, multiple claims or prior payments beyond the entered deductible met. It does not adjudicate coverage, verify an insurer's plan rules or reproduce a pricing engine. The input is entirely synthetic. The estimate is not a payment or coverage quote.
+
+To demonstrate, open Financial Intelligence, select Alex Morgan, upload the [text-based PDF fixture](../fixtures/synthetic/insurance_benefits.pdf), wait for background processing, load benefits, compare the page citations and confirm. The browser check is `.venv\Scripts\python tests/browser_financial.py` after starting the isolated demo. The check creates one synthetic document and review.

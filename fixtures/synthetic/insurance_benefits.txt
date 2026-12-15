@@ -1,0 +1,8 @@
+SYNTHETIC
+Patient: N-DEMO-001
+Document: Illustrative insurance benefits statement
+Allowed treatment cost: $8000
+Annual deductible: $2000
+Deductible already met: $1500
+Coinsurance: 20%
+Remaining out-of-pocket maximum: $3500

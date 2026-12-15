@@ -2,6 +2,10 @@
 
 Synthetic healthcare SaaS engineering demonstration built with Next.js, FastAPI, PostgreSQL and pgvector. Reviewers upload synthetic records, correct extracted fields against source pages and approve patient facts. The assistant answers within one patient record using checked citations and abstains when evidence is missing. The app also demonstrates clinical summaries, a defined FHIR R4 subset, offline evaluations and operational metadata.
 
+## Financial Intelligence
+
+The optional [Financial Intelligence workspace](docs/FINANCIAL_INTELLIGENCE.md) uses the document worker and source pages to extract a small, synthetic insurance benefits statement. A reviewer confirms five values before a deterministic illustrative estimate appears. The included fixture produces a $2,000 patient estimate and $6,000 insurer remainder under the stated assumptions. This is a benefits-document demonstration, not a coverage decision or a replacement for a pricing engine. [Verified screenshot](docs/screenshots/financial.png).
+
 ## Isolated interview demo
 
 ```powershell

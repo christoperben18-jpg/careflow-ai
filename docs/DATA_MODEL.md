@@ -1,6 +1,10 @@
-# Data model at revision 004
+# Data model through revision 005
 
-Alembic current reported 004 at head during final handover. No M4 migration exists. The current demo database contains accumulated synthetic test records and was preserved.
+Revision 005 adds `benefit_reviews` with tenant, patient and document foreign keys, reviewer membership, version, reviewed values and source snapshot. It does not alter approved clinical facts.
+
+Revision 006 adds the `benefits_reviewed` document status. Reviewed insurance statements leave the clinical review queue without entering the approved clinical evidence index.
+
+Alembic revision 004 was the M3 head. Revision 005 is an additive benefits review table. The original application database was preserved.
 
 fhir_events records scoped imports with normalized JSON and export metadata. summaries links a generated draft to its patient. summary_versions holds successive content, actors and decisions. evaluation_runs stores dataset identity, configuration, elapsed time and case-level JSON with aggregates. AI Operations reads existing assistant metadata and summary records. See [migration](../services/api/alembic/versions/004_interoperability.py) for keys and constraints.
 
