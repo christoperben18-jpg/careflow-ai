@@ -1,4 +1,6 @@
-# M3 extensions
+# AI pipeline and verification scope
+
+The optional provider is configured through environment variables. The PostgreSQL vector column requires 256 dimensions, and configuration now rejects another setting before indexing. This protects the current schema rather than adding variable dimensions. Live inference was not executed. See [measured offline retrieval](EVALUATION_REPORT.md).
 
 The assistant distinguishes documented medication frequency and dosage from requests for dosing advice. [Structured summaries](CLINICAL_SUMMARIZATION.md) read approved fields and pages directly. [Evaluation](AI_EVALUATION.md) uses isolated rollback fixtures. [Operations](AI_OBSERVABILITY.md) reports persisted metadata.
 

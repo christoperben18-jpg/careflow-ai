@@ -40,7 +40,9 @@ def retrieve(db, t, p, model, terms, k, method="hybrid", kind=None):
         "k": k,
         "terms": " | ".join(terms),
         "vec": json.dumps(
-            model.embed([" ".join(terms)])[0] if method != "keyword" else [1] * 256
+            model.embed([" ".join(terms)])[0]
+            if method != "keyword"
+            else [1] * model.config.dimensions
         ),
     }
     scope = BASE

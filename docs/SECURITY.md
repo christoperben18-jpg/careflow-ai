@@ -1,4 +1,6 @@
-# M3 review
+# Security review and current boundary
+
+The [M4 handover](M4_RELEASE_REPORT.md) found no public deployment verification. The demo must remain on loopback. The API rejects production environment mode because shared seeded credentials are unsuitable. This is a guard, not a production configuration. The current local audits found no known dependency vulnerabilities. See [residual risks](THREAT_MODEL.md).
 
 See [threat model](THREAT_MODEL.md). The API restricts hostnames, rejects oversized or lengthless POST requests and throttles login locally. FHIR imports require a preview digest. Admin-only evaluation and operations routes use the session tenant. Local pip-audit and npm audit returned no known findings at verification. These checks cannot establish security of a deployed system.
 

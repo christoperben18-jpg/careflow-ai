@@ -1,4 +1,6 @@
-# M3 local deployment boundary
+# Deployment status
+
+Public deployment is NOT EXECUTED. The existing native `python dev.py start` workflow is locally verified. A hosting provider, managed database, durable private storage, TLS, backups, restore drill, separate production credentials and worker process supervision have not been verified. The API's APP_ENV guard intentionally refuses a production setting with the demo configuration. Do not treat a successful local build as a production-mode startup.
 
 Keep APP_ENV=local, AI_PROVIDER=mock and RAG_PROVIDER=offline. Run python dev.py migrate and python dev.py init for an existing installation before startup. Revision 004 is additive. API startup refuses APP_ENV outside local and test. No public deployment is supported.
 

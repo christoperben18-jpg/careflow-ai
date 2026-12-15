@@ -1,4 +1,6 @@
-# M3 native data flow
+# Native system architecture
+
+See [the self-contained release report](M4_RELEASE_REPORT.md) for the current verification decision. Next.js calls the FastAPI API using a session cookie. A persistent Python worker processes document and index jobs in PostgreSQL. Private local storage holds source files. Retrieval applies tenant, patient, approval, document version and index profile predicates. The app is verified locally on loopback only.
 
 ```mermaid
 flowchart LR

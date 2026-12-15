@@ -28,7 +28,9 @@ class OpenAIProvider:
 
         self.model = os.environ["OPENAI_MODEL"]
         self.client = OpenAI(
-            api_key=os.environ["OPENAI_API_KEY"], timeout=10, max_retries=2
+            api_key=os.environ["OPENAI_API_KEY"],
+            timeout=float(os.getenv("OPENAI_TIMEOUT_SECONDS", "10")),
+            max_retries=int(os.getenv("OPENAI_MAX_RETRIES", "2")),
         )
 
     def probe(self) -> str:

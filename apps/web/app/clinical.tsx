@@ -680,7 +680,7 @@ function Scores({ metrics: m }: { metrics: Metrics }) {
 				</div>
 			))}
 			<p>
-				Median {m.median_ms} ms · P95 {m.p95_ms} ms
+				Median {m.median_ms.toFixed(2)} ms · P95 {m.p95_ms.toFixed(2)} ms
 			</p>
 		</>
 	);
@@ -796,7 +796,7 @@ export function Evaluations() {
 						</div>
 						<p>
 							{m.mode} · {m.model} · Dataset {m.version.slice(0, 10)} ·{" "}
-							{result.data.duration_ms} ms total
+							{result.data.duration_ms.toFixed(2)} ms total
 						</p>
 						<div className={other ? "split" : ""}>
 							<div>
@@ -1043,7 +1043,7 @@ export function Operations() {
 											<td>{r.m.status}</td>
 											<td>{r.chunks ?? "—"}</td>
 											<td>{r.m.citations ?? "—"}</td>
-											<td>{r.m.duration_ms} ms</td>
+											<td>{r.m.duration_ms.toFixed(2)} ms</td>
 										</tr>
 									))}
 								</tbody>

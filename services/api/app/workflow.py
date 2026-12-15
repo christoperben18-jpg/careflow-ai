@@ -1,8 +1,10 @@
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -14,7 +16,11 @@ from app.provider import MockProvider, provider
 from app.storage import LocalStorage
 
 GOLDEN = (ROOT / "fixtures/synthetic/golden.txt").read_bytes().decode()
-store = LocalStorage(ROOT / ".local" / "blobs")
+store = LocalStorage(
+    Path(os.environ["CAREFLOW_BLOB_ROOT"])
+    if os.getenv("CAREFLOW_BLOB_ROOT")
+    else ROOT / ".local" / "blobs"
+)
 
 
 def query(db, sql, **params):

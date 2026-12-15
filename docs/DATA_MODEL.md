@@ -1,4 +1,6 @@
-# Revision 004
+# Data model at revision 004
+
+Alembic current reported 004 at head during final handover. No M4 migration exists. The current demo database contains accumulated synthetic test records and was preserved.
 
 fhir_events records scoped imports with normalized JSON and export metadata. summaries links a generated draft to its patient. summary_versions holds successive content, actors and decisions. evaluation_runs stores dataset identity, configuration, elapsed time and case-level JSON with aggregates. AI Operations reads existing assistant metadata and summary records. See [migration](../services/api/alembic/versions/004_interoperability.py) for keys and constraints.
 

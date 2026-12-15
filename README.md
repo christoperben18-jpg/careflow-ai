@@ -1,3 +1,25 @@
+# CareFlow AI
+
+Synthetic healthcare SaaS engineering demonstration built with Next.js, FastAPI, PostgreSQL and pgvector. Reviewers upload synthetic records, correct extracted fields against source pages and approve patient facts. The assistant answers within one patient record using checked citations and abstains when evidence is missing. The app also demonstrates clinical summaries, a defined FHIR R4 subset, offline evaluations and operational metadata.
+
+## Isolated interview demo
+
+```powershell
+python dev.py demo-init
+npm.cmd --prefix apps/web run build
+python dev.py demo-start
+```
+
+Use the private DEMO_PASSWORD in .env for admin@north.test. The launcher selects a separate local `careflow_interview_demo` database and serves the production frontend on http://127.0.0.1:3000. To restore the original synthetic presentation state, stop the demo app and run `python dev.py demo-reset --confirm-careflow-interview-demo`. This command checks the exact database name, loopback host and demo marker before deleting the isolated database. It leaves the original application database intact. See the [timed walkthrough](docs/DEMO.md) and [16-screen capture](docs/screenshots/interview/01-login.png). The capture runs at a consistent 1440×1000 desktop viewport.
+
+**Release status is partial M4, with a locally ready interview demo.** M0–M3 passed their reported local acceptance checks. Independent held-out evaluation, live model verification and hosted deployment remain open. See [release report](docs/M4_RELEASE_REPORT.md), [limitations](docs/KNOWN_LIMITATIONS.md) and [evaluation](docs/EVALUATION_REPORT.md). All examples use synthetic data and are for engineering demonstration only.
+
+The current screenshot collection includes [overview](docs/screenshots/overview.png), [patient](docs/screenshots/patient.png), [review](docs/screenshots/review.png), [assistant](docs/screenshots/assistant.png), [source evidence](docs/screenshots/evidence.png), [summary](docs/screenshots/summary.png), [FHIR](docs/screenshots/fhir.png), [evaluation](docs/screenshots/evaluations.png), [operations](docs/screenshots/operations.png) and [audit](docs/screenshots/audit.png). These were captured during prior browser runs against a database containing test records. They are not a clean canonical final set.
+
+## Native quick start
+
+On a compatible Windows workstation, run `python dev.py install-db`, `python dev.py setup`, and `python dev.py start` from the repository root. Existing installations need only `python dev.py start`. Visit http://127.0.0.1:3000. Use `python dev.py health` for readiness. The API schema is at http://127.0.0.1:8000/docs. Credentials stay in the private root .env. Run `python dev.py test` with app servers stopped and `python dev.py evaluate --dataset challenge --method hybrid --k 6` for synthetic offline scoring.
+
 ## M3 demonstration
 
 The native M3 workspace adds FHIR Interoperability, Clinical Summaries, AI Evaluations and AI Operations. Sign in at http://127.0.0.1:3000 using a seeded account and the DEMO_PASSWORD in the private .env. The API and OpenAPI UI are at http://127.0.0.1:8000 and http://127.0.0.1:8000/docs.

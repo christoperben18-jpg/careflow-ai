@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 import pytest
+from app.models import Config, settings
 from app.provider import provider
 from app.storage import LocalStorage
 
@@ -41,3 +42,11 @@ def test_provider(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     with pytest.raises(KeyError):
         provider()
+
+
+def test_embedding_dimension_guard(monkeypatch):
+    monkeypatch.setenv("OPENAI_EMBEDDING_DIMENSIONS", "384")
+    with pytest.raises(ValueError):
+        settings()
+    monkeypatch.setenv("OPENAI_EMBEDDING_DIMENSIONS", "256")
+    assert settings().profile == Config().profile

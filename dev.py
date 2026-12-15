@@ -19,6 +19,19 @@ python = root / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/p
 npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
 task = sys.argv[1] if len(sys.argv) > 1 else "start"
 os.environ["NEXT_TELEMETRY_DISABLED"] = "1"
+demo_tasks = {"demo-init", "demo-reset", "demo-start"}
+interview_server = task == "demo-start"
+if task in demo_tasks:
+    if os.getenv("DATABASE_URL") or os.getenv("PGDATABASE") not in (
+        None,
+        "careflow",
+        "careflow_interview_demo",
+    ):
+        sys.exit("Demo commands require the local default database configuration")
+    os.environ["PGDATABASE"] = "careflow_interview_demo"
+    os.environ["RAG_PROVIDER"] = "offline"
+    os.environ["AI_PROVIDER"] = "mock"
+    os.environ["CAREFLOW_BLOB_ROOT"] = str(local / "demo_blobs")
 
 
 def run(*args, cwd=root, **kwargs):
@@ -180,6 +193,81 @@ def database():
         db.execute("CREATE EXTENSION IF NOT EXISTS vector")
 
 
+def demo_marker():
+    with engine.begin() as db:
+        db.execute(
+            text("""CREATE TABLE IF NOT EXISTS demo_marker
+        (id integer PRIMARY KEY CHECK(id=1), label text NOT NULL CHECK(label='careflow-interview-v1'))""")
+        )
+        db.execute(
+            text("""INSERT INTO demo_marker(id,label) VALUES(1,'careflow-interview-v1')
+        ON CONFLICT DO NOTHING""")
+        )
+
+
+if task in demo_tasks:
+    if url.host != "127.0.0.1" or url.database != "careflow_interview_demo":
+        sys.exit("Refusing demo command outside the dedicated local database")
+    import psycopg
+
+    already_exists = False
+    if (local / "admin").exists():
+        with psycopg.connect(
+            dbname="postgres",
+            user="postgres",
+            host="127.0.0.1",
+            port=url.port,
+            password=(local / "admin").read_text().strip(),
+        ) as control:
+            already_exists = bool(
+                control.execute(
+                    "SELECT 1 FROM pg_database WHERE datname=%s", (url.database,)
+                ).fetchone()
+            )
+        if already_exists:
+            with engine.connect() as db:
+                marked_table = db.scalar(
+                    text("""SELECT EXISTS(
+                    SELECT 1 FROM information_schema.tables
+                    WHERE table_name='demo_marker')""")
+                )
+                marker_value = (
+                    db.scalar(text("SELECT label FROM demo_marker WHERE id=1"))
+                    if marked_table
+                    else None
+                )
+            if marker_value != "careflow-interview-v1":
+                sys.exit("Refusing an existing unmarked demo database")
+    if task == "demo-reset":
+        if "--confirm-careflow-interview-demo" not in sys.argv[2:]:
+            sys.exit("Reset requires --confirm-careflow-interview-demo")
+        database()
+        if not already_exists:
+            sys.exit("Refusing reset of an unmarked database")
+        engine.dispose()
+        from psycopg import sql
+
+        with psycopg.connect(
+            dbname="postgres",
+            user="postgres",
+            host="127.0.0.1",
+            port=url.port,
+            password=(local / "admin").read_text().strip(),
+            autocommit=True,
+        ) as db:
+            db.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(url.database)))
+        database()
+    else:
+        database()
+    demo_marker()
+    run(python, "-m", "alembic", "upgrade", "head", cwd=api)
+    run(python, "-m", "app.seed", cwd=api)
+    if task == "demo-start":
+        task = "start"
+    else:
+        sys.exit()
+
+
 if task == "stop-db":
     run("pg_ctl", "-D", data, "-w", "stop")
 elif task in {"init", "start", "check", "migrate", "seed"}:
@@ -249,7 +337,7 @@ if task == "start":
                 [
                     shutil.which("node"),
                     "node_modules/next/dist/bin/next",
-                    "dev",
+                    "start" if interview_server else "dev",
                     "-H",
                     "127.0.0.1",
                 ],
